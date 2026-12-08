@@ -19,5 +19,26 @@
             "type": "github"
         },
         "version": "v2.1.1"
+    },
+    "tiramemsu": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "tiramemsu",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "Volland",
+            "repo": "tiramemsu",
+            "rev": "v0.14.0",
+            "sha256": "sha256-QmgjKZutyOR/RSRvNizjC+pxyMdg+6tgDYTVz7bjLg0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v0.14.0"
     }
 }

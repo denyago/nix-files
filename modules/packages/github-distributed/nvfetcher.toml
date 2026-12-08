@@ -5,3 +5,11 @@
 src.github = "bytebase/dbhub"
 src.use_latest_release = true
 fetch.github = "bytebase/dbhub"
+
+[tiramemsu]
+# Track tags, not releases: upstream tags every version but only cuts GitHub
+# Releases now and then (newest release v0.12.0, newest tag v0.14.0), and
+# nvfetcher's `src.github` means "latest release". For a hard pin use
+# `src.manual = "v0.14.0"` instead (produces the identical lock).
+src.github_tag = "Volland/tiramemsu"
+fetch.github = "Volland/tiramemsu"

@@ -17,4 +17,15 @@
       sha256 = "sha256-aqbuYJi4jMz6ne7K5rIspqGu+E+x2d2Ob9EpI6TDTlk=";
     };
   };
+  tiramemsu = {
+    pname = "tiramemsu";
+    version = "v0.14.0";
+    src = fetchFromGitHub {
+      owner = "Volland";
+      repo = "tiramemsu";
+      rev = "v0.14.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-QmgjKZutyOR/RSRvNizjC+pxyMdg+6tgDYTVz7bjLg0=";
+    };
+  };
 }

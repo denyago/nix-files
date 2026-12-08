@@ -36,6 +36,8 @@ modules/
     homebrew.nix            Shared Homebrew casks and brews
     dbhub/                  DBHub database MCP server: package + `programs.dbhub` options
                             (sources/configs rendered to ~/.config/dbhub/<name>.toml)
+    tiramemsu/              tiramemsu bitemporal graph store (`tm` CLI + `tiramemsu-mcp` MCP server):
+                            Rust package built from source, also `packages.<system>.tiramemsu`
     cli-tools.nix           Shared CLI tools (ripgrep, git, nodejs, go, etc.)
     fonts.nix               Nerd Fonts
     github-distributed/     Pre-built binaries fetched from GitHub releases (see below)
@@ -275,6 +277,8 @@ nvfetcher -c nvfetcher.toml -o _sources
 ### Source-built packages
 
 nvfetcher also tracks sources for packages built from source. `dbhub/_package.nix` reads `sources.dbhub` from `github-distributed/_sources/generated.nix`. Hashes nvfetcher can't compute (the pnpm dependency hash, `cargoHash`, `vendorHash`, ...) stay literally in the package file and are refreshed automatically: `my-nix upgrade` builds through `my-nix/scripts/build-fix-hashes.sh`, which catches nix's `hash mismatch in fixed-output derivation` error, rewrites the `specified:` hash with the `got:` one in the `.nix` source, and retries. For this to work the dependency derivation's name must change with the version, otherwise nix reuses the old output from the store and never reports a mismatch. `cargoDeps`, `buildGoModule` and `buildNpmPackage` already do; for `fetchPnpmDeps` pass `pname = "${finalAttrs.pname}-${finalAttrs.version}"` (see `dbhub/_package.nix`).
+
+`tiramemsu/_package.nix` is the Rust case (`rustPlatform.buildRustPackage`): `cargoHash` is the literal hash that `build-fix-hashes.sh` refreshes. Its nvfetcher entry uses `src.github_tag` (newest tag) instead of `src.github` (newest GitHub *Release*, which lags upstream's tags).
 
 ### Auto-update
 
