@@ -8,13 +8,13 @@
 {
   dbhub = {
     pname = "dbhub";
-    version = "v2.1.0";
+    version = "v2.1.1";
     src = fetchFromGitHub {
       owner = "bytebase";
       repo = "dbhub";
-      rev = "v2.1.0";
+      rev = "v2.1.1";
       fetchSubmodules = false;
-      sha256 = "sha256-bePo55sW0RVmsD6laIOX4XWjWy/7kaKsEiPGCD9QDVw=";
+      sha256 = "sha256-aqbuYJi4jMz6ne7K5rIspqGu+E+x2d2Ob9EpI6TDTlk=";
     };
   };
 }
