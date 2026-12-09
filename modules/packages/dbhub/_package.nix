@@ -21,9 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
     # store. `my-nix upgrade` then rewrites it (my-nix/scripts/build-fix-hashes.sh).
     pname = "${finalAttrs.pname}-${finalAttrs.version}";
     inherit pnpm;
-    fetcherVersion = 3;
+    fetcherVersion = 5;
     # Not tracked by nvfetcher; refreshed automatically by `my-nix upgrade`.
-    hash = "sha256-+nLWL7Ys1vyQ4VSxTRreG/UwFUcXvIO+G1dWs0I5xjU=";
+    hash = "sha256-2MElgSTat683Wz1qzC0Rurri9D3aAjN4euL3mR/RhMc=";
   };
 
   nativeBuildInputs = [
