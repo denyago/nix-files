@@ -69,10 +69,15 @@ latest_github_branch() {
   local branch_prefix="$2"
 
   { git ls-remote --heads "https://github.com/${repo_slug}.git" 2>/dev/null || true; } \
-    | awk -v prefix="${branch_prefix}" '$2 ~ "^refs/heads/" prefix "-[0-9][0-9]\\.[0-9][0-9]$" { print $2 }' \
+    | awk -v prefix="${branch_prefix}" '$2 ~ "^refs/heads/" prefix "-[0-9][0-9]\\.[0-9][0-9](-darwin)?$" { print $2 }' \
     | sed -E 's#refs/heads/##' \
     | sort -V \
     | tail -n 1
+}
+
+# Extract the NN.NN release from a branch name such as nixpkgs-26.05-darwin or release-26.11.
+release_version() {
+  printf '%s\n' "$1" | grep -oE '[0-9]{2}\.[0-9]{2}' | head -n 1 || true
 }
 
 propose_release_bump() {
@@ -83,6 +88,8 @@ propose_release_bump() {
   local branch_prefix="$5"
   local current_release
   local latest_release
+  local current_version
+  local latest_version
 
   current_release="$(current_flake_release "$file_path" "$input_name")"
   [[ -n "${current_release}" ]] || return 0
@@ -90,7 +97,11 @@ propose_release_bump() {
   latest_release="$(latest_github_branch "$repo_slug" "$branch_prefix")"
   [[ -n "${latest_release}" ]] || return 0
 
-  if [[ "$(printf '%s\n%s\n' "${current_release}" "${latest_release}" | sort -V | tail -n 1)" != "${current_release}" ]]; then
+  current_version="$(release_version "${current_release}")"
+  latest_version="$(release_version "${latest_release}")"
+  [[ -n "${current_version}" && -n "${latest_version}" ]] || return 0
+
+  if [[ "${current_version}" != "${latest_version}" && "$(printf '%s\n%s\n' "${current_version}" "${latest_version}" | sort -V | tail -n 1)" == "${latest_version}" ]]; then
     echo "  - ${label}: ${current_release} -> ${latest_release}"
   fi
 }
@@ -102,7 +113,7 @@ summarize_release_bumps() {
   while IFS= read -r line; do
     proposals+=("${line}")
   done < <(
-    propose_release_bump "Nixpkgs release" "flake.nix" "nixpkgs" "NixOS/nixpkgs" "nixos"
+    propose_release_bump "Nixpkgs release" "flake.nix" "nixpkgs" "NixOS/nixpkgs" "nixpkgs"
     propose_release_bump "nix-darwin release" "flake.nix" "nix-darwin" "nix-darwin/nix-darwin" "nix-darwin"
     propose_release_bump "Home Manager release" "flake.nix" "home-manager" "nix-community/home-manager" "release"
   )
