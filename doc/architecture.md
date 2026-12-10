@@ -37,7 +37,10 @@ modules/
     dbhub/                  DBHub database MCP server: package + `programs.dbhub` options
                             (sources/configs rendered to ~/.config/dbhub/<name>.toml)
     tiramemsu/              tiramemsu bitemporal graph store (`tm` CLI + `tiramemsu-mcp` MCP server):
-                            Rust package built from source, also `packages.<system>.tiramemsu`
+                            Rust package built from source, also `packages.<system>.tiramemsu`;
+                            `programs.tiramemsu`: global memory db path, optional user-scope Claude Code
+                            MCP registration + ~/.claude/rules/tiramemsu.md; helper scripts `tm-backup`
+                            (online db snapshot) and `tm-textconv` (git diff driver `tiramemsu`)
     cli-tools.nix           Shared CLI tools (ripgrep, git, nodejs, go, etc.)
     fonts.nix               Nerd Fonts
     github-distributed/     Pre-built binaries fetched from GitHub releases (see below)
