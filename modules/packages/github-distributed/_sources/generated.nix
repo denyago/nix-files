@@ -8,13 +8,13 @@
 {
   dbhub = {
     pname = "dbhub";
-    version = "v2.1.1";
+    version = "v2.2.0";
     src = fetchFromGitHub {
       owner = "bytebase";
       repo = "dbhub";
-      rev = "v2.1.1";
+      rev = "v2.2.0";
       fetchSubmodules = false;
-      sha256 = "sha256-aqbuYJi4jMz6ne7K5rIspqGu+E+x2d2Ob9EpI6TDTlk=";
+      sha256 = "sha256-SLgzI+tTmtJg1iMLoFy1KkVZWadMTlGKwXSiUcqwuEc=";
     };
   };
   tiramemsu = {
