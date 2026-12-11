@@ -15,12 +15,22 @@
 # pass `pname = "${pname}-${version}"`). Otherwise nix reuses the old FOD output
 # from the store and never reports a mismatch.
 #
-# Usage: build-fix-hashes.sh <build command...>
-#   e.g. build-fix-hashes.sh darwin-rebuild build --flake .
+# Usage: build-fix-hashes.sh [--rom] <build command...>
+# --rom enables the live monitor in a terminal; the command must accept --log-format.
+#   e.g. build-fix-hashes.sh --rom darwin-rebuild build --flake .
 set -euo pipefail
 
+use_rom=0
+if [[ "${1:-}" == --rom ]]; then
+  shift
+  if [[ -t 1 && "${TERM:-dumb}" != dumb ]] &&
+    command -v rom >/dev/null && command -v jq >/dev/null; then
+    use_rom=1
+  fi
+fi
+
 [[ $# -gt 0 ]] || {
-  echo "Usage: $0 <build command...>" >&2
+  echo "Usage: $0 [--rom] <build command...>" >&2
   exit 2
 }
 
@@ -32,7 +42,12 @@ trap 'rm -f "${log}"' EXIT
 
 # Print "<old> <new> <derivation>" for every hash mismatch in the build log.
 parse_mismatches() {
-  awk '
+  if [[ "${use_rom}" -eq 1 ]]; then
+    jq -Rr 'if startswith("@nix ") then .[5:] | fromjson? | select(.action == "msg") | .msg else . end' "${log}"
+  else
+    cat "${log}"
+  fi | awk '
+    { gsub(/\033\[[0-9;]*m/, "") }
     /hash mismatch in fixed-output derivation/ {
       drv = $0
       sub(/.*derivation .\/nix\/store\/[a-z0-9]+-/, "", drv)
@@ -43,7 +58,7 @@ parse_mismatches() {
       if (old != "") { print old, $2, drv }
       old = ""
     }
-  ' "$1" | sort -u
+  ' | sort -u
 }
 
 # Rewrite stale hashes found in the log. Returns 0 if at least one was fixed.
@@ -70,15 +85,21 @@ fix_hashes() {
     echo "🔧 ${drv}: updated hash in ${files[0]#"${NIX_DIR}"/}"
     echo "   ${old} -> ${new}"
     fixed=1
-  done < <(parse_mismatches "${log}")
+  done < <(parse_mismatches)
 
   [[ "${fixed}" -eq 1 ]]
 }
 
 for ((attempt = 1; attempt <= MAX_ATTEMPTS; attempt++)); do
   set +e
-  "$@" 2>&1 | tee "${log}"
-  status="${PIPESTATUS[0]}"
+  if [[ "${use_rom}" -eq 1 ]]; then
+    # Keep the original Nix events for hash repair, and drain the pipe if rom fails.
+    "$@" --log-format internal-json 2>&1 | tee "${log}" | (rom || cat)
+    status="${PIPESTATUS[0]}"
+  else
+    "$@" 2>&1 | tee "${log}"
+    status="${PIPESTATUS[0]}"
+  fi
   set -e
 
   [[ "${status}" -eq 0 ]] && exit 0

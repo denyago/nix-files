@@ -12,6 +12,8 @@
       '';
 
       home.packages = [
+        pkgs.dix
+        pkgs.rom
         (pkgs.writeShellApplication {
           name = "my-nix";
           runtimeInputs = [

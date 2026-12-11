@@ -258,7 +258,7 @@ echo
 echo "🔨 Building new system (no activation)…"
 # Refreshes stale fixed-output hashes (pnpmDeps, cargoHash, ...) in the nix
 # sources after a source bump, then retries; see build-fix-hashes.sh.
-"${NIX_DIR}/base/my-nix/scripts/build-fix-hashes.sh" darwin-rebuild build --flake .
+"${NIX_DIR}/base/my-nix/scripts/build-fix-hashes.sh" --rom darwin-rebuild build --flake .
 
 NIX_CHANGED=0
 if [[ "$(realpath /run/current-system)" != "$(realpath ./result)" ]]; then
@@ -268,8 +268,10 @@ fi
 echo
 echo "📦 Nix changes (current -> ./result):"
 if [[ "$NIX_CHANGED" -eq 1 ]]; then
-  # nvd sometimes returns non-zero depending on differences; don't fail the script on preview
-  nix run nixpkgs#nvd -- diff /run/current-system ./result || true
+  # Older installations may not have dix on PATH yet.
+  if ! command -v dix >/dev/null || ! dix diff /run/current-system ./result; then
+    nix run nixpkgs#nvd -- diff /run/current-system ./result || true
+  fi
 else
   echo "(none)"
 fi
