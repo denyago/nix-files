@@ -328,6 +328,18 @@
         "Red Component": 0.73333334922790527
       },
       "Name": "Nix - Dark",
+      "Show Rich Tab Content": true,
+      "Tab Content Maximum Lines": 4,
+      "Tab Content Lines": {
+        "builtin.title": {
+          "text": "\\(tab.title)@\\(path)"
+        }
+      },
+      "Tab Content Layout": [
+        { "id": "builtin.title", "size": "regular" },
+        { "id": "builtin.job", "size": "small" },
+        { "id": "builtin.statusDetail", "size": "small", "lines": 3 }
+      ],
       "Use Tab Color (Dark)": false,
       "Transparency": 0,
       "Horizontal Spacing": 1,
@@ -854,6 +866,18 @@
         "Green Component": 0.40782788395881653
       },
       "Name": "Nix - Light",
+      "Show Rich Tab Content": true,
+      "Tab Content Maximum Lines": 4,
+      "Tab Content Lines": {
+        "builtin.title": {
+          "text": "\\(tab.title)@\\(path)"
+        }
+      },
+      "Tab Content Layout": [
+        { "id": "builtin.title", "size": "regular" },
+        { "id": "builtin.job", "size": "small" },
+        { "id": "builtin.statusDetail", "size": "small", "lines": 3 }
+      ],
       "Link Color (Dark)": {
         "Red Component": 0.19802422821521759,
         "Color Space": "sRGB",
@@ -1432,6 +1456,18 @@
         "Green Component": 0.6706
       },
       "Name": "Nix - Dark-n-Light",
+      "Show Rich Tab Content": true,
+      "Tab Content Maximum Lines": 4,
+      "Tab Content Lines": {
+        "builtin.title": {
+          "text": "\\(tab.title)@\\(path)"
+        }
+      },
+      "Tab Content Layout": [
+        { "id": "builtin.title", "size": "regular" },
+        { "id": "builtin.job", "size": "small" },
+        { "id": "builtin.statusDetail", "size": "small", "lines": 3 }
+      ],
       "Link Color (Dark)": {
         "Red Component": 0.14513972401618958,
         "Color Space": "P3",
