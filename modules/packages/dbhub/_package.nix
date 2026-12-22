@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit pnpm;
     fetcherVersion = 5;
     # Not tracked by nvfetcher; refreshed automatically by `my-nix upgrade`.
-    hash = "sha256-GMmwgvXMC+9VD8+DiQuS8Akxqtg7IGv2wFGL/aPZf34=";
+    hash = "sha256-kFh/6Z/2Ktv0XifXdpwTgLWExt4IF6Uq09t3O5Ue1Q4=";
   };
 
   nativeBuildInputs = [
