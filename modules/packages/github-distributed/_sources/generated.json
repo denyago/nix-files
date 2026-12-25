@@ -13,12 +13,12 @@
             "name": null,
             "owner": "bytebase",
             "repo": "dbhub",
-            "rev": "v2.4.0",
-            "sha256": "sha256-n0D+0sJbIDW3S9dD53f/YrsGf3/2y/mGPtvMLz0V2Kg=",
+            "rev": "v2.7.0",
+            "sha256": "sha256-BeJm7J0qAksmWSKESaA5FHc/xxQWnLhqnUr8PpOIK/Q=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v2.4.0"
+        "version": "v2.7.0"
     },
     "tiramemsu": {
         "cargoLock": null,
